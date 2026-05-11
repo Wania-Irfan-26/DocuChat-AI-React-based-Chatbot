@@ -100,7 +100,7 @@ export function ChatView({ messages, onSendMessage, isTyping }) {
           <button
             type="submit"
             disabled={!input.trim()}
-            className="absolute right-3 top-1/2 -translate-y-1/2 bg-indigo-600 text-white w-10 h-10 rounded-lg flex items-center justify-center hover:bg-primary transition-all active:scale-95 shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40 disabled:opacity-50 disabled:shadow-none"
+            className="absolute right-3 top-1/2 -translate-y-1/2 bg-indigo-600 text-white w-10 h-10 rounded-lg flex items-center justify-center hover:bg-indigo-700 transition-all active:scale-95 shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40 disabled:opacity-50 disabled:shadow-none"
           >
             <Send className="w-5 h-5" />
           </button>

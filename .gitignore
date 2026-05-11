@@ -1,7 +1,25 @@
+# Environment variables — never commit these
 .env
-node_modules
-.venv
-__pycache__
-dist
-build
-uploads
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Uploads — temporary files, not for version control
+uploads/
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db

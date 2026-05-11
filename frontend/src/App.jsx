@@ -11,6 +11,7 @@ import { UploadView } from './components/UploadView';
 import { ProcessingView } from './components/ProcessingView';
 import { ChatView } from './components/ChatView';
 import { chatWithAI, MOCK_CONTEXTS } from './services/ai';
+import API_BASE_URL from './config';
 
 function AppInner() {
   const { darkMode, archiveChat } = useApp();
@@ -65,7 +66,7 @@ function AppInner() {
     try {
       const formData = new FormData();
       formData.append('file', rawFiles[0]);
-      await fetch('http://127.0.0.1:8000/upload', {
+      await fetch(`${API_BASE_URL}/upload`, {
         method: 'POST',
         body: formData,
       });
@@ -124,7 +125,7 @@ function AppInner() {
     setView('UPLOAD');
     setFiles([]);
     setRawFiles([]);
-    fetch('http://127.0.0.1:8000/reset', { method: 'POST' }).catch(() => {});
+    fetch(`${API_BASE_URL}/reset`, { method: 'POST' }).catch(() => {});
   };
 
   const handleArchive = () => {
