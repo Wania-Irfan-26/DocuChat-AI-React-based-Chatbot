@@ -59,9 +59,8 @@ async def ask(request: QueryRequest):
 
     from langchain_community.document_loaders import TextLoader, PyPDFLoader, Docx2txtLoader
     from langchain_text_splitters import RecursiveCharacterTextSplitter
-    from langchain_community.embeddings import HuggingFaceEmbeddings
+    from langchain_openai import ChatOpenAI, OpenAIEmbeddings
     from langchain_community.vectorstores import Chroma
-    from langchain_openai import ChatOpenAI
     from langchain_core.prompts import ChatPromptTemplate
     from langchain_core.output_parsers import StrOutputParser
     from langchain_core.runnables import RunnablePassthrough
@@ -77,7 +76,7 @@ async def ask(request: QueryRequest):
         chunk_size=100, chunk_overlap=20
     ).split_documents(docs)
 
-    embed = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    embed = OpenAIEmbeddings(api_key=os.getenv("OPENAI_API_KEY"))
 
     collection_name = os.path.splitext(os.path.basename(uploaded_file_path))[0].replace(" ", "_")
     retriever = Chroma.from_documents(
